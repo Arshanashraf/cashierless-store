@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SmartStore
 
 A cashierless-shopping MVP built with Next.js App Router, TypeScript, Tailwind CSS, PostgreSQL, and Prisma. It simulates the whole visit digitally: sign in, browse, fill a basket, leave the store, and receive a saved receipt. Payments are simulated; no payment details are collected.
@@ -44,3 +45,6 @@ npm run db:seed
 ```
 
 See [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md) for the implementation phases.
+=======
+# cashierless-store
+>>>>>>> c2c28c2b711673e72e114039eb7f76d3b65cd8d5
