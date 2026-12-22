@@ -1,0 +1,4 @@
+import { NextResponse } from "next/server";
+import { db } from "@/lib/db";
+import { currentUser } from "@/lib/auth";
+export async function GET() { if ((await currentUser())?.role !== "ADMIN") return NextResponse.json({ error: "Admin access required." }, { status: 403 }); const [customers, customerList, products, receipts, sessions] = await Promise.all([db.user.count({ where: { role: "CUSTOMER" } }), db.user.findMany({ where: { role: "CUSTOMER" }, select: { id: true, name: true, email: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 50 }), db.product.count(), db.receipt.findMany(), db.shoppingSession.count({ where: { status: "COMPLETED" } })]); return NextResponse.json({ customers, customerList, products, sessions, sales: receipts.reduce((sum, r) => sum + Number(r.total), 0) }); }
