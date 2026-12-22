@@ -1,0 +1,525 @@
+.track {
+  position: relative;
+  width: 100%;
+  height: 410vh;
+  background: #ffffff;
+  border-bottom: 1px solid #dbe6f2;
+  color: #0f172a;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.stickyFrame {
+  position: sticky;
+  top: 70px;
+  height: calc(100vh - 70px);
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  padding: clamp(18px, 3vw, 32px) clamp(16px, 4vw, 36px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 76% 18%, rgba(224, 242, 254, 0.5) 0%, transparent 45%),
+    #ffffff;
+}
+
+.inner {
+  width: min(1220px, 100%);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(290px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(22px, 3.6vw, 44px);
+  align-items: center;
+}
+
+/* Left Story Column */
+.storyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.eyebrowRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.scrollHint {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: clamp(28px, 3.2vw, 38px);
+  line-height: 1.09;
+  letter-spacing: -0.032em;
+  font-weight: 750;
+  color: #0f172a;
+}
+
+.sectionHeading span {
+  color: #0284c7;
+}
+
+.activeSceneCard {
+  background: #f8fbfe;
+  border: 1px solid #d7e4f1;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 12px 30px -20px rgba(15, 23, 42, 0.14);
+}
+
+.sceneMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sceneNumPill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.sceneStateTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.sceneStateDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #06b6d4;
+}
+
+.sceneHeadline {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  font-weight: 750;
+  color: #0f172a;
+}
+
+.sceneCaption {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #0284c7;
+}
+
+.sceneDetail {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* Progress Rail */
+.progressWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progressOuter {
+  height: 5px;
+  width: 100%;
+  border-radius: 999px;
+  background: #e2eaf3;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #06b6d4, #0284c7);
+  transition: width 0.12s linear;
+}
+
+.sceneDots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sceneDotBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: #64748b;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.sceneDotBtn:hover {
+  background: #f1f6fc;
+  color: #0f172a;
+}
+
+.sceneDotActive {
+  background: #e0f2fe;
+  border-color: #bae6fd;
+  color: #0369a1;
+}
+
+.sceneDotNum {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sceneDotLabel {
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Right Sticky Visual Stage */
+.stageWrap {
+  position: relative;
+  background: #f6f9fd;
+  border: 1px solid #d7e4f1;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 54px -26px rgba(15, 23, 42, 0.18), 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.stageTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e6eef7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #334155;
+}
+
+.stageTopLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stageViewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 920 / 540;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
+}
+
+.cameraLayer {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sceneSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dashFlow {
+  animation: jDashFlow 1.5s linear infinite;
+}
+
+/* Floating Cart Overlay (Scene 04) */
+.cartOverlay {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 248px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid #bae6fd;
+  border-radius: 15px;
+  padding: 13px;
+  box-shadow: 0 22px 44px -16px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 5;
+}
+
+.cartOverlayOpen {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.cartHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e6eef7;
+  margin-bottom: 8px;
+}
+
+.cartTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cartDemo {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.cartRows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cartRow {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 9px;
+  background: #f8fbfe;
+  border: 1px solid #e6eef7;
+}
+
+.cartThumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+}
+
+.cartName {
+  font-size: 11px;
+  font-weight: 650;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cartQty {
+  display: block;
+  font-size: 9.8px;
+  color: #64748b;
+}
+
+.cartPrice {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cartFoot {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid #e6eef7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #475569;
+}
+
+.cartFoot strong {
+  font-size: 14px;
+  font-weight: 750;
+  color: #0284c7;
+}
+
+/* Exit Receipt Overlay (Scene 05) */
+.receiptOverlay {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 248px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid #99f6e4;
+  border-radius: 15px;
+  padding: 13px;
+  box-shadow: 0 22px 44px -16px rgba(15, 23, 42, 0.2);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 5;
+}
+
+.receiptOverlayOpen {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.receiptHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.receiptIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.receiptHead b {
+  display: block;
+  font-size: 12.5px;
+  color: #0f172a;
+}
+
+.receiptHead small {
+  font-size: 10px;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.receiptBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 11px;
+  color: #475569;
+}
+
+.receiptBody strong {
+  color: #0f172a;
+  font-size: 13.5px;
+}
+
+.stageDisclaimer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 16px;
+  background: #ffffff;
+  border-top: 1px solid #e6eef7;
+  font-size: 11px;
+  color: #64748b;
+}
+
+@keyframes jDashFlow {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
+/* Mobile / Tablet clean interactive fallback (no cramped sticky height) */
+@media (max-width: 960px) {
+  .track {
+    height: auto;
+    padding: 54px 16px;
+  }
+
+  .stickyFrame {
+    position: static;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cartOverlay,
+  .receiptOverlay {
+    position: static;
+    width: calc(100% - 24px);
+    margin: 8px 12px 12px;
+    display: none;
+    transform: none;
+  }
+
+  .cartOverlayOpen,
+  .receiptOverlayOpen {
+    display: block;
+    opacity: 1;
+  }
+
+  .sceneDotLabel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cameraLayer,
+  .cartOverlay,
+  .receiptOverlay,
+  .progressFill {
+    transition: none !important;
+  }
+
+  .dashFlow {
+    animation: none !important;
+  }
+}
