@@ -175,11 +175,14 @@ export default function MeetIntelligenceSection({ products }: MeetIntelligenceSe
   // Safely overlay live DB price/name where catalog items match, while preserving real local grocery photos
   const skus = useMemo<GrocerySku[]>(() => {
     if (!products || products.length === 0) return BASE_GROCERY_SKUS;
+    const used = new Set<string>();
     return BASE_GROCERY_SKUS.map((base) => {
-      const match = products.find((p) =>
-        p.name.toLowerCase().includes(base.matchKey)
+      const pattern = new RegExp(`\\b${base.matchKey}\\b`, "i");
+      const match = products.find(
+        (p) => !used.has(p.id) && pattern.test(p.name)
       );
       if (!match) return base;
+      used.add(match.id);
       return {
         ...base,
         id: match.id,
@@ -609,7 +612,7 @@ export default function MeetIntelligenceSection({ products }: MeetIntelligenceSe
                 <ul className={styles.cartList}>
                   {cart.map((entry) => (
                     <li
-                      key={`${entry.sku.id}-${entry.qty}`}
+                      key={entry.sku.id}
                       className={`${styles.cartItem} ${entry.fresh ? styles.cartItemFresh : ""}`}
                     >
                       <div className={styles.cartImgWrap}>

@@ -438,6 +438,76 @@ body {
   backdrop-filter: blur(5px);
 }
 
+.modal-overlay {
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.auth-modal,
+.receipt-modal {
+  margin: auto;
+  max-height: none;
+  overflow: visible;
+  width: min(440px, 100%);
+}
+
+.product-modal {
+  width: min(560px, 100%);
+  padding: 32px 36px 30px;
+}
+
+.product-modal h2 {
+  font-size: 30px;
+  margin: 6px 0 20px;
+}
+
+.product-modal .auth-form {
+  gap: 14px;
+}
+
+.product-modal .auth-form label {
+  min-width: 0;
+  font-size: 11.5px;
+  gap: 7px;
+}
+
+.product-modal .auth-form input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+}
+
+.product-modal .form-two {
+  gap: 14px;
+}
+
+.product-modal .auth-submit {
+  margin-top: 8px;
+  min-height: 44px;
+}
+
+@media (max-width: 560px) {
+  .modal-overlay {
+    padding: 14px 12px;
+  }
+
+  .product-modal {
+    padding: 26px 20px 22px;
+  }
+
+  .product-modal h2 {
+    font-size: 26px;
+  }
+
+  .product-modal .form-two {
+    grid-template-columns: 1fr;
+  }
+}
+
 .basket-panel,
 .auth-modal,
 .receipt-modal {
@@ -473,6 +543,8 @@ body {
 }
 
 .auth-form input {
+  width: 100%;
+  min-width: 0;
   border-radius: 10px;
   border-color: var(--ss-border-strong);
   font-size: 13px;

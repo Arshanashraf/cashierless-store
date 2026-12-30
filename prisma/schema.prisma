@@ -1,4 +1,4 @@
-generator client {
+﻿generator client {
   provider = "prisma-client-js"
 }
 
@@ -7,28 +7,16 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Role {
-  CUSTOMER
-  ADMIN
-}
-
-enum SessionStatus {
-  ACTIVE
-  COMPLETED
-  EXPIRED
-}
-
-enum PaymentStatus {
-  PAID
-  SIMULATED
-}
+// Roles: "CUSTOMER" | "ADMIN"
+// Session statuses: "ACTIVE" | "COMPLETED" | "EXPIRED"
+// Payment statuses: "PAID" | "SIMULATED"
 
 model User {
   id           String            @id @default(cuid())
   name         String
   email        String            @unique
   passwordHash String
-  role         Role              @default(CUSTOMER)
+  role         String            @default("CUSTOMER")
   createdAt    DateTime          @default(now())
   sessions     ShoppingSession[]
 }
@@ -40,23 +28,23 @@ model Category {
 }
 
 model Product {
-  id          String       @id @default(cuid())
+  id          String        @id @default(cuid())
   name        String
-  description String       @default("")
-  image       String       @default("")
-  price       Decimal      @db.Decimal(10, 2)
-  stock       Int          @default(0)
+  description String        @default("")
+  image       String        @default("")
+  price       Float
+  stock       Int           @default(0)
   categoryId  String
-  category    Category     @relation(fields: [categoryId], references: [id])
+  category    Category      @relation(fields: [categoryId], references: [id])
   items       SessionItem[]
-  createdAt   DateTime     @default(now())
+  createdAt   DateTime      @default(now())
 }
 
 model ShoppingSession {
   id          String        @id @default(cuid())
   userId      String
   user        User          @relation(fields: [userId], references: [id])
-  status      SessionStatus @default(ACTIVE)
+  status      String        @default("ACTIVE")
   createdAt   DateTime      @default(now())
   completedAt DateTime?
   items       SessionItem[]
@@ -70,7 +58,7 @@ model SessionItem {
   productId String
   product   Product         @relation(fields: [productId], references: [id])
   quantity  Int             @default(1)
-  unitPrice Decimal         @db.Decimal(10, 2)
+  unitPrice Float
 
   @@unique([sessionId, productId])
 }
@@ -80,7 +68,8 @@ model Receipt {
   number        String          @unique
   sessionId     String          @unique
   session       ShoppingSession @relation(fields: [sessionId], references: [id])
-  total         Decimal         @db.Decimal(10, 2)
-  paymentStatus PaymentStatus   @default(SIMULATED)
+  total         Float
+  paymentStatus String          @default("SIMULATED")
   createdAt     DateTime        @default(now())
 }
+

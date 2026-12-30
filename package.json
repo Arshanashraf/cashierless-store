@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@prisma/client": "^6.6.0",
@@ -34,7 +35,7 @@
     "tsx": "^4.19.3",
     "typescript": "^5.8.2"
   },
-  "description": "<<<<<<< HEAD\r # SmartStore",
+  "description": "AI-powered cashierless store concept and interactive web MVP",
   "main": "index.js",
   "repository": {
     "type": "git",
